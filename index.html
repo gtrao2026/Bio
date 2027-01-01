@@ -2246,5 +2246,31 @@ body.dark #stage::before{background:linear-gradient(#a8772f,#3b3323)}
  .hero .intro .btn{flex:1 1 9rem;justify-content:center}
 }
 </style>
+<style>
+/* desktop: both projects side by side, equal size */
+@media(min-width:761px){
+ #work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:stretch}
+ #work>:not(article){grid-column:1/-1;margin-bottom:0}
+ #work>.work{display:flex;flex-direction:column;align-items:stretch;gap:.6rem;margin:0;height:100%}
+ #work .work .shot{width:100%;aspect-ratio:16/9;min-height:0;flex:none}
+ #work .work>div{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:.8rem 1rem 1rem}
+ #work .work>div .btn{margin-top:auto}
+ #work .work>div p{margin-bottom:1.2rem}
+}
+/* selected menu item stays readable */
+#nav .navlinks a.on,#nav .navlinks a.on:hover{background:var(--accent)!important;color:#fff!important}
+/* each theme has its own partner colour: --hi for shapes, --gold for text */
+body{--hi:#e8a945}
+body[data-p="1"]{--hi:#ff9e7a;--gold:#b94a25}
+body[data-p="2"]{--hi:#f29bb2;--gold:#ad3f66}
+body[data-p="3"]{--hi:#5fbfae;--gold:#1c6f63}
+body.dark[data-p="1"]{--gold:#ffb497}body.dark[data-p="2"]{--gold:#f7b4c6}body.dark[data-p="3"]{--gold:#86d6c7}
+body .hero{background:linear-gradient(165deg,color-mix(in srgb,var(--accent) 12%,var(--card-bg)),color-mix(in srgb,var(--hi) 15%,var(--card-bg)))!important}
+body #stage::before{background:linear-gradient(color-mix(in srgb,var(--hi) 72%,var(--card-bg)),color-mix(in srgb,var(--hi) 35%,var(--card-bg)))}
+body.dark #stage::before{background:linear-gradient(color-mix(in srgb,var(--hi) 55%,#141414),color-mix(in srgb,var(--hi) 20%,#141414))}
+.t2::before{background:var(--hi)!important}.facts li{border-top-color:var(--hi)!important}
+#dock a.on svg{stroke:#fff}.band::after{border-color:var(--hi)!important;opacity:.35}
+.work:hover{border-color:color-mix(in srgb,var(--hi) 65%,var(--border-color))}
+</style>
 </body>
 </html>
